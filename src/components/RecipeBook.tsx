@@ -1,4 +1,5 @@
-import React, { useContext, useState, useEffect } from "react";
+import React, { useContext, useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { useRecipeBuilder } from "../hooks/useRecipeBuilder";
 import { GlobalControlOptionsContext } from "../contexts/GlobalControlOptionsContext";
 import { IngredientPantry } from "./IngredientPantry";
@@ -27,6 +28,8 @@ export const RecipeBook: React.FC = () => {
     setIsReviewOpen,
   } = useContext(GlobalControlOptionsContext);
 
+  console.log("recipes.filter((r) => r.tags.includes('winter'))[0]: ", recipes.filter((r) => r.tags.includes("Winter")));
+
   const buildRecipe = useRecipeBuilder();
 
   const buildRecipeCallback = (recipe: Recipes) => {
@@ -35,7 +38,6 @@ export const RecipeBook: React.FC = () => {
   };
 
   const [hasStartedBuilding, setHasStartedBuilding] = useState(selectedIds.length > 0);
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   useEffect(() => {
     if (selectedIds.length > 0 || isReviewOpen) {
@@ -46,21 +48,11 @@ export const RecipeBook: React.FC = () => {
   const currentIndex = chapterConfig.findIndex((c) => c.id === currentChapter);
   const activeChapter = chapterConfig[currentIndex];
 
-  // Auto-play the carousel every 4 seconds
-  useEffect(() => {
-    if (hasStartedBuilding) return;
-
-    const interval = setInterval(() => {
-      setCurrentImageIndex((prevIndex) => (prevIndex + 1) % recipes.length);
-    }, 4000);
-
-    return () => clearInterval(interval);
-  }, [hasStartedBuilding]);
-
   const resetToBeginning = () => {
     clearAllSelections();
     setIsReviewOpen(false);
     setCurrentChapter("proteins");
+    setHasStartedBuilding(false);
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         window.scrollTo({ top: 0, left: 0, behavior: "auto" });
@@ -85,55 +77,24 @@ export const RecipeBook: React.FC = () => {
               </p>
             )}
           />
-          <button
-            type="button"
-            onClick={() => setHasStartedBuilding(true)}
-            className="mt-4 cursor-pointer rounded-lg bg-amber-700 px-6 py-3 text-[11px] font-black tracking-[0.2em] text-white uppercase shadow-[0_3px_8px_rgba(120,53,15,0.2)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-amber-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-700 focus-visible:ring-offset-2 active:translate-y-0"
-          >
-            Start Building
-          </button>
+          <div className="mt-4 flex flex-wrap justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => setHasStartedBuilding(true)}
+              className="cursor-pointer rounded-lg bg-amber-700 px-6 py-3 text-[11px] font-black tracking-[0.2em] text-white uppercase shadow-[0_3px_8px_rgba(120,53,15,0.2)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-amber-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-700 focus-visible:ring-offset-2 active:translate-y-0"
+            >
+              Start Building
+            </button>
+            <Link
+              to="/recipes"
+              className="inline-flex items-center rounded-lg border-2 border-amber-700 bg-transparent px-6 py-3 text-[11px] font-black tracking-[0.2em] text-amber-800 uppercase transition-all duration-200 hover:-translate-y-0.5 hover:bg-amber-700/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-700 focus-visible:ring-offset-2 active:translate-y-0"
+            >
+              Explore Recipes
+            </Link>
+          </div>
 
-          {/* New Preview Carousel Container */}
           <div className="mt-6 w-full">
-            <div className="relative  w-full overflow-hidden rounded-xl bg-stone-100 shadow-md">
-              <RecipeCard key={recipes[currentImageIndex].id} recipe={recipes[currentImageIndex]} onBuild={buildRecipeCallback} />
-
-              {/* Left/Right Manual Controls */}
-              <button
-                type="button"
-                onClick={() =>
-                  setCurrentImageIndex((prev) => (prev === 0 ? recipes.length - 1 : prev - 1))
-                }
-                className="absolute top-1/2 left-3 z-20 -translate-y-1/2 rounded-full bg-white/80 p-2 text-stone-800 hover:bg-white focus:outline-none"
-                aria-label="Previous image"
-              >
-                &larr;
-              </button>
-              <button
-                type="button"
-                onClick={() =>
-                  setCurrentImageIndex((prev) => (prev + 1) % recipes.length)
-                }
-                className="absolute top-1/2 right-3 z-20 -translate-y-1/2 rounded-full bg-white/80 p-2 text-stone-800 hover:bg-white focus:outline-none"
-                aria-label="Next image"
-              >
-                &rarr;
-              </button>
-            </div>
-
-            {/* Pagination Indicators */}
-            <div className="mt-4 flex justify-center gap-2">
-              {recipes.map((_, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => setCurrentImageIndex(idx)}
-                  className={`h-2 w-2 rounded-full transition-all ${idx === currentImageIndex ? "bg-amber-700 w-4" : "bg-stone-300"
-                    }`}
-                  aria-label={`Go to slide ${idx + 1}`}
-                />
-              ))}
-            </div>
+            <RecipeCard recipe={recipes.filter((r) => r.tags.includes("Winter"))[0]} onBuild={buildRecipeCallback} />
           </div>
         </section>
       )}

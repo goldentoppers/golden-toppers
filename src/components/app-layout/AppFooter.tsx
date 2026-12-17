@@ -26,9 +26,9 @@ export const AppFooter: React.FC<AppFooterProps> = ({ backgroundImage }) => (
       className="relative z-10 mx-auto flex max-w-5xl flex-col items-center justify-center pb-24
         text-center md:pb-4"
     >
-      <div className="flex items-center justify-center gap-1 text-stone-900">
+      <div className="flex flex-col items-center justify-center text-stone-900">
         <AssetIcon
-          name="dog-witch-broom"
+          name="downward-dog-tail-wagging"
           className="h-16 w-16 fill-current stroke-black stroke-[1px] p-1 text-black"
         />
         <span className="text-[11px] font-black tracking-[0.25em] text-stone-900 uppercase">
@@ -36,7 +36,7 @@ export const AppFooter: React.FC<AppFooterProps> = ({ backgroundImage }) => (
         </span>
       </div>
 
-      <p className="text-[10px] leading-none font-black tracking-[0.18em] text-stone-600 uppercase">
+      <p className="pt-4 text-[10px] leading-none font-black tracking-[0.18em] text-stone-600 uppercase">
         Built with care for my Goldens Sunny & Charlie
       </p>
 

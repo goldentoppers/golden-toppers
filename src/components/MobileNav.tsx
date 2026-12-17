@@ -8,7 +8,7 @@ import {
   PencilSquareIcon,
   WrenchScrewdriverIcon,
 } from "@heroicons/react/24/solid";
-import { AMBER_600, AMBER_700 } from "../data/color-scheme";
+import { AMBER_700 } from "../data/color-scheme";
 import { featureFlags } from "../features/featureFlags";
 
 export const MobileNav: React.FC = () => {
@@ -16,7 +16,7 @@ export const MobileNav: React.FC = () => {
   const location = useLocation();
   const currentPath = location.pathname;
 
-  const activeBackingTint = `${AMBER_600}2E`;
+  const activeForeground = "#fffaf0";
 
   return (
     <nav
@@ -41,11 +41,11 @@ export const MobileNav: React.FC = () => {
         aria-current={currentPath === "/" ? "page" : undefined}
         role="tab"
         style={{
-          backgroundColor: currentPath === "/" ? activeBackingTint : "transparent",
-          color: currentPath === "/" ? AMBER_700 : "#57534e",
+          backgroundColor: currentPath === "/" ? AMBER_700 : "transparent",
+          color: currentPath === "/" ? activeForeground : "#57534e",
         }}
-        className="group/tab relative flex h-full flex-1 cursor-pointer flex-col items-center
-          justify-center overflow-hidden rounded-none shadow-none outline-none
+        className="rounded-[8px] group/tab relative flex h-full flex-1 cursor-pointer flex-col items-center
+          justify-center overflow-hidden  shadow-none outline-none
           aria-[current=page]:shadow-[0_3px_10px_rgba(120,53,15,0.18)]"
       >
         <div
@@ -53,15 +53,14 @@ export const MobileNav: React.FC = () => {
             leading-none select-none"
         >
           <WrenchScrewdriverIcon
-            style={{ color: currentPath === "/" ? AMBER_700 : "#57534e" }}
+            style={{ color: currentPath === "/" ? activeForeground : "#57534e" }}
             className={`h-5 w-5 stroke-[2.5] ${currentPath === "/" ? "scale-105 opacity-100" : "opacity-75 group-hover/tab:scale-105"
               }`}
           />
 
           <span
-            className={`mt-1.5 text-[9.5px] font-black tracking-[0.2em] uppercase transition-colors
-              duration-300
-              ${currentPath === "/" ? "text-stone-900" : "font-bold text-stone-600 group-hover/tab:text-stone-800"}`}
+            className={`mt-1.5 text-[9.5px] font-black tracking-[0.2em] uppercase
+              ${currentPath === "/" ? "text-amber-50" : "font-bold text-stone-600 group-hover/tab:text-stone-800"}`}
           >
             Build
           </span>
@@ -78,11 +77,11 @@ export const MobileNav: React.FC = () => {
         aria-current={currentPath === "/ingredients" ? "page" : undefined}
         role="tab"
         style={{
-          backgroundColor: currentPath === "/ingredients" ? activeBackingTint : "transparent",
-          color: currentPath === "/ingredients" ? AMBER_700 : "#57534e",
+          backgroundColor: currentPath === "/ingredients" ? AMBER_700 : "transparent",
+          color: currentPath === "/ingredients" ? activeForeground : "#57534e",
         }}
         className="group/tab relative flex h-full flex-1 cursor-pointer flex-col items-center
-          justify-center overflow-hidden rounded-none shadow-none outline-none
+          justify-center overflow-hidden rounded-[8px] shadow-none outline-none
           aria-[current=page]:shadow-[0_3px_10px_rgba(120,53,15,0.18)]"
       >
         <div
@@ -95,8 +94,8 @@ export const MobileNav: React.FC = () => {
               }`}
           />
           <span
-            className={`mt-1.5 text-[9.5px] font-black tracking-[0.2em] uppercase transition-colors duration-300 ${currentPath === "/ingredients"
-              ? "text-stone-900"
+            className={`mt-1.5 text-[9.5px] font-black tracking-[0.2em] uppercase ${currentPath === "/ingredients"
+              ? "text-amber-50"
               : "font-bold text-stone-600 group-hover/tab:text-stone-800"
               }`}
           >
@@ -114,11 +113,11 @@ export const MobileNav: React.FC = () => {
         aria-current={currentPath === "/explore" ? "page" : undefined}
         role="tab"
         style={{
-          backgroundColor: currentPath === "/explore" ? activeBackingTint : "transparent",
-          color: currentPath === "/explore" ? AMBER_700 : "#57534e",
+          backgroundColor: currentPath === "/explore" ? AMBER_700 : "transparent",
+          color: currentPath === "/explore" ? activeForeground : "#57534e",
         }}
         className="group/tab relative flex h-full flex-1 cursor-pointer flex-col items-center
-          justify-center overflow-hidden rounded-none shadow-none outline-none
+          justify-center overflow-hidden rounded-[8px] shadow-none outline-none
           aria-[current=page]:shadow-[0_3px_10px_rgba(120,53,15,0.18)]"
       >
         <div
@@ -131,8 +130,8 @@ export const MobileNav: React.FC = () => {
               }`}
           />
           <span
-            className={`mt-1.5 text-[9.5px] font-black tracking-[0.2em] uppercase transition-colors duration-300 ${currentPath === "/explore"
-              ? "text-stone-900"
+            className={`mt-1.5 text-[9.5px] font-black tracking-[0.2em] uppercase ${currentPath === "/explore"
+              ? "text-amber-50"
               : "font-bold text-stone-600 group-hover/tab:text-stone-800"
               }`}
           >
@@ -150,11 +149,11 @@ export const MobileNav: React.FC = () => {
         aria-current={currentPath === "/recipes" ? "page" : undefined}
         role="tab"
         style={{
-          backgroundColor: currentPath === "/recipes" ? activeBackingTint : "transparent",
-          color: currentPath === "/recipes" ? AMBER_700 : "#57534e",
+          backgroundColor: currentPath === "/recipes" ? AMBER_700 : "transparent",
+          color: currentPath === "/recipes" ? activeForeground : "#57534e",
         }}
         className="group/tab relative flex h-full flex-1 cursor-pointer flex-col items-center
-          justify-center overflow-hidden rounded-none shadow-none outline-none
+          justify-center overflow-hidden rounded-[8px] shadow-none outline-none
           aria-[current=page]:shadow-[0_3px_10px_rgba(120,53,15,0.18)]"
       >
         <div
@@ -167,8 +166,8 @@ export const MobileNav: React.FC = () => {
               }`}
           />
           <span
-            className={`mt-1.5 text-[9.5px] font-black tracking-[0.2em] uppercase transition-colors duration-300 ${currentPath === "/recipes"
-              ? "text-stone-900"
+            className={`mt-1.5 text-[9.5px] font-black tracking-[0.2em] uppercase ${currentPath === "/recipes"
+              ? "text-amber-50"
               : "font-bold text-stone-600 group-hover/tab:text-stone-800"
               }`}
           >
@@ -186,11 +185,11 @@ export const MobileNav: React.FC = () => {
         aria-current={currentPath === "/blog" ? "page" : undefined}
         role="tab"
         style={{
-          backgroundColor: currentPath === "/blog" ? activeBackingTint : "transparent",
-          color: currentPath === "/blog" ? AMBER_700 : "#57534e",
+          backgroundColor: currentPath === "/blog" ? AMBER_700 : "transparent",
+          color: currentPath === "/blog" ? activeForeground : "#57534e",
         }}
         className="group/tab relative flex h-full flex-1 cursor-pointer flex-col items-center
-          justify-center overflow-hidden rounded-none shadow-none outline-none
+          justify-center overflow-hidden rounded-[8px] shadow-none outline-none
           aria-[current=page]:shadow-[0_3px_10px_rgba(120,53,15,0.18)]"
       >
         <div
@@ -203,8 +202,8 @@ export const MobileNav: React.FC = () => {
               }`}
           />
           <span
-            className={`mt-1.5 text-[9.5px] font-black tracking-[0.2em] uppercase transition-colors duration-300 ${currentPath === "/blog"
-              ? "text-stone-900"
+            className={`mt-1.5 text-[9.5px] font-black tracking-[0.2em] uppercase ${currentPath === "/blog"
+              ? "text-amber-50"
               : "font-bold text-stone-600 group-hover/tab:text-stone-800"
               }`}
           >
@@ -228,11 +227,11 @@ export const MobileNav: React.FC = () => {
         aria-current={currentPath === "/about" ? "page" : undefined}
         role="tab"
         style={{
-          backgroundColor: currentPath === "/about" ? activeBackingTint : "transparent",
-          color: currentPath === "/about" ? AMBER_700 : "#57534e",
+          backgroundColor: currentPath === "/about" ? AMBER_700 : "transparent",
+          color: currentPath === "/about" ? activeForeground : "#57534e",
         }}
         className="group/tab relative flex h-full flex-1 cursor-pointer flex-col items-center
-          justify-center overflow-hidden rounded-none shadow-none outline-none
+          justify-center overflow-hidden rounded-[8px] shadow-none outline-none
           aria-[current=page]:shadow-[0_3px_10px_rgba(120,53,15,0.18)]"
       >
         <div
@@ -240,7 +239,7 @@ export const MobileNav: React.FC = () => {
             leading-none select-none"
         >
           <InformationCircleIcon
-            style={{ color: currentPath === "/about" ? AMBER_700 : "#57534e" }}
+            style={{ color: currentPath === "/about" ? activeForeground : "#57534e" }}
             className={`h-5 w-5 stroke-[2.5] ${currentPath === "/about"
               ? "scale-105 opacity-100"
               : "opacity-75 group-hover/tab:scale-105"
@@ -248,10 +247,9 @@ export const MobileNav: React.FC = () => {
           />
 
           <span
-            className={`mt-1.5 text-[9.5px] font-black tracking-[0.2em] uppercase transition-colors
-              duration-300 ${currentPath === "/about"
-                ? "text-stone-900"
-                : "font-bold text-stone-600 group-hover/tab:text-stone-800"
+            className={`mt-1.5 text-[9.5px] font-black tracking-[0.2em] uppercase ${currentPath === "/about"
+              ? "text-amber-50"
+              : "font-bold text-stone-600 group-hover/tab:text-stone-800"
               }`}
           >
             About
