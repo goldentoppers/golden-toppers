@@ -1,3 +1,6 @@
+// Fall recipes
+import turkeyPumpkinBowl from "../assets/ground-turkey-pumpkin.jpg";
+import eggBroccoliBreakfast from "../assets/egg-and-broccoli-breakfast.jpg";
 import pumpkinOatsTurkey from "../assets/pumpkin-oats-turkey.jpg";
 import salmonGarden from "../assets/salmon-garden.jpg";
 import chickenBlueberry from "../assets/chicken-blueberry-spoonful.jpg";
@@ -5,19 +8,11 @@ import beefCarrotQuinoa from "../assets/carrot-beef-quinoa.jpg";
 import cottageCheeseMorning from "../assets/cottage-cheese-morning-mix.jpg";
 import oatApplesauceCottageCheese from "../assets/oat-applesauce-cottage-cheese.jpg";
 
-import lambSweetPotato from "../assets/lamb-sweet-potato-mash.jpg";
-// import sardinesCucumber from "../assets/sardines-cucumbers.jpg";
-
-// Fall recipes
-import turkeyPumpkinBowl from "../assets/ground-turkey-pumpkin.jpg";
-// import venisonParsnip from "../assets/venison-parsnip-medley.jpg";
-import salmonGardenTopper from "../assets/salmon-garden-topper.jpg";
-// import sardineWinterGreens from "../assets/sardine-and-winter-greens.jpg";
-import whiteFishOatPorridge from "../assets/white-fish-oat-porridge.jpg";
-import eggBroccoliBreakfast from "../assets/egg-and-broccoli-breakfast.jpg";
-
 // Winter recipes
 import newYearsShrimpQuinoa from "../assets/new-years-shrimp-quinoa.jpg";
+import duckBrusselsGoji from "../assets/holiday-duck-brussels-goji.jpg";
+import winterWhiteFishCauliflowerBarley from "../assets/winter-white-fish-cauliflower-barley.jpg";
+
 
 import type { Ingredient } from "../types/nutrition";
 import { INGREDIENT_LIBRARY } from "./ingredients";
@@ -124,24 +119,6 @@ const recipeList: Recipes[] = [
         "imageAlt": "Mix of cottage cheese, pear, and hemp hearts",
         "prep": "Measure out plain, low-sodium cottage cheese. Core the pear completely and cut the flesh into small, bite-sized cubes. Sprinkle the raw hemp hearts over the top right before serving."
     },
-    // {
-    //     "id": "7",
-    //     "title": "Sardine & Cucumber Crunch",
-    //     "tags": [
-    //         "Omega-3",
-    //         "Hydration",
-    //         "Fall"
-    //     ],
-    //     "summary": "A fast no-fuss topper combining water-packed sardines with cool cucumber and fresh dill.",
-    //     "ingredients": [
-    //         ...INGREDIENT_LIBRARY.filter((i) => i.id === "sardine" || i.id === "cucumber" || i.id === "dill"),
-    //     ],
-    //     "sunnyLiked": true,
-    //     "charlieLiked": false,
-    //     "image": sardinesCucumber,
-    //     "imageAlt": "Mix of sardines, cucumber, and dill",
-    //     "prep": "Use canned sardines packed in 100% water with no added salt or oils. Finely dice or slice the cucumber to match your dog's bite size. Finely chop a small pinch of fresh dill and toss evenly."
-    // },
     {
         "id": "8",
         "title": "Ground Turkey & Pumpkin Bowl",
@@ -155,90 +132,6 @@ const recipeList: Recipes[] = [
         "image": turkeyPumpkinBowl,
         "imageAlt": "Mix of cooked ground turkey, plain pumpkin purée, and oats",
         "prep": "Brown lean ground turkey completely. Mix with pure, unsweetened pumpkin purée and water-cooked rolled oats until well integrated."
-    },
-    {
-        "id": "10",
-        "title": "Lamb & Sweet Potato Mash",
-        "tags": ["Comfort", "Novel Protein", "Fall"],
-        "summary": "Tender cooked lamb combined with smooth mashed sweet potatoes and a sprinkle of soft green peas.",
-        "ingredients": [
-            ...INGREDIENT_LIBRARY.filter((i) => i.id === "lamb" || i.id === "sweet-potato" || i.id === "peas"),
-        ],
-        "sunnyLiked": true,
-        "charlieLiked": true,
-        "image": lambSweetPotato,
-        "imageAlt": "Mashed sweet potatoes with crumbled lamb and green peas",
-        "prep": "Thoroughly cook the ground lamb or lamb chunks without seasonings. Mash with boiled, skinless sweet potato and add soft-boiled peas."
-    },
-    // {
-    //     "id": "11",
-    //     "title": "Pork & Green Bean Skillet",
-    //     "tags": ["Lean", "Energy", "Fall"],
-    //     "summary": "Chopped pork pieces tossed with tender green beans and finished with a tiny touch of coconut oil.",
-    //     "ingredients": [
-    //         ...INGREDIENT_LIBRARY.filter((i) => i.id === "pork" || i.id === "green-beans" || i.id === "coconut-oil"),
-    //     ],
-    //     "sunnyLiked": false,
-    //     "charlieLiked": true,
-    //     "image": porkGreenBean,
-    //     "imageAlt": "Cooked chopped pork with sliced green beans",
-    //     "prep": "Dice lean pork and pan-cook fully until no pink remains. Steam green beans until completely soft, chop finely, and toss with a light coat of liquid coconut oil."
-    // },
-    // {
-    //     "id": "12",
-    //     "title": "Venison & Parsnip Medley",
-    //     "tags": ["Premium", "Fiber", "Fall"],
-    //     "summary": "Rich lean venison balanced with grated, sweet winter parsnips and fine bits of crunchy celery.",
-    //     "ingredients": [
-    //         ...INGREDIENT_LIBRARY.filter((i) => i.id === "venison" || i.id === "parsnip" || i.id === "celery"),
-    //     ],
-    //     "sunnyLiked": true,
-    //     "charlieLiked": true,
-    //     "image": venisonParsnip,
-    //     "imageAlt": "Cooked ground venison mixed with grated parsnips and fine celery slices",
-    //     "prep": "Brown lean ground venison. Peel and finely grate or steam winter parsnips until completely tender. Finely mince celery and combine the trio together."
-    // },
-    {
-        "id": "13",
-        "title": "Salmon Seasonal Garden Topper",
-        "tags": ["Omega-3", "Shine", "Fall"],
-        "summary": "Wild salmon fillets flaked cleanly over finely chopped broccoli and an optional drop of flaxseed oil.",
-        "ingredients": [
-            ...INGREDIENT_LIBRARY.filter((i) => i.id === "salmon-fillet" || i.id === "broccoli" || i.id === "flaxseed-oil"),
-        ],
-        "sunnyLiked": true,
-        "charlieLiked": true,
-        "image": salmonGardenTopper,
-        "imageAlt": "Flaked wild salmon with finely minced steamed broccoli heads",
-        "prep": "Poach or bake the salmon fillet completely, ensuring every tiny bone is felt and removed. Steam broccoli florets until tender, mince them to prevent choking, and stir with flaxseed oil."
-    },
-    // {
-    //     "id": "14",
-    //     "title": "Sardine & Greens Shaker",
-    //     "tags": ["Hydration", "Minerals", "Fall"],
-    //     "summary": "Water-packed sardines mashed with soft defrosted spinach leaves and a dusting of nutrient-rich kelp.",
-    //     "ingredients": [
-    //         ...INGREDIENT_LIBRARY.filter((i) => i.id === "sardine" || i.id === "spinach" || i.id === "kelp"),
-    //     ],
-    //     "sunnyLiked": true,
-    //     "charlieLiked": false,
-    //     "image": sardineWinterGreens,
-    //     "imageAlt": "Mashed whole sardines mixed with deep green spinach pieces",
-    //     "prep": "Drain water-packed sardines and mash them down. Use cooked, completely plain defrosted spinach squeezed of excess liquid, chopped finely, and lightly dust with powdered kelp."
-    // },
-    {
-        "id": "15",
-        "title": "White Fish & Oat Porridge",
-        "tags": ["Gentle Digestion", "Soothing", "Fall"],
-        "summary": "Flaked plain white fish over a warm bowl of thick rolled oats, garnished with smooth pumpkin.",
-        "ingredients": [
-            ...INGREDIENT_LIBRARY.filter((i) => i.id === "fish-fillet" || i.id === "rolled-oats" || i.id === "pumpkin"),
-        ],
-        "sunnyLiked": true,
-        "charlieLiked": true,
-        "image": whiteFishOatPorridge,
-        "imageAlt": "Flaked white fish on top of thick cooked oatmeal with a dollop of pumpkin",
-        "prep": "Steam a plain white fish fillet until it flakes easily; inspect for bones. Cook rolled oats in water until soft and gummy, then cool down slightly before folding in fish and pumpkin."
     },
     {
         "id": "16",
@@ -283,6 +176,38 @@ const recipeList: Recipes[] = [
         "image": newYearsShrimpQuinoa,
         "imageAlt": "Cooked pink shrimp with quinoa and chopped green beans in a bowl with New Year's decor in the background",
         "prep": "Boil or steam peeled, deveined shrimp in plain water until pink and fully cooked, removing tails and shells completely.\nSimmer rinsed quinoa in plain water until fluffy and cooled.\nSteam green beans until soft, chop into bite-sized pieces, and toss gently with the shrimp and quinoa."
+    },
+    {
+        "id": "19",
+        "title": "Holiday Duck, Brussels Sprouts & Goji Berry Bowl",
+        "tags": ["Festive", "Novel Protein", "Winter"],
+        "summary": "Tender shredded duck paired with finely chopped, steamed Brussels sprouts and a festive scattering of ruby goji berries for a celebratory winter topper.",
+        "ingredients": [
+            ...INGREDIENT_LIBRARY.filter((i) => i.id === "duck-breast"),
+            ...INGREDIENT_LIBRARY.filter((i) => i.id === "brussels-sprouts"),
+            ...INGREDIENT_LIBRARY.filter((i) => i.id === "goji-berries"),
+        ],
+        "sunnyLiked": true,
+        "charlieLiked": true,
+        "image": duckBrusselsGoji,
+        "imageAlt": "Shredded duck with chopped Brussels sprouts and goji berries in a bowl",
+        "prep": "Cook the duck thoroughly without any seasonings, skin, or excess fat, then shred into bite-sized pieces.\nSteam the Brussels sprouts until completely soft and finely chop them for easy digestion.\nSoak unsweetened dried goji berries in warm water for a few minutes to soften, then scatter over the bowl before serving."
+    },
+    {
+        "id": "21",
+        "title": "Snowy White Fish, Cauliflower & Barley Bowl",
+        "tags": ["Gentle Digestion", "Lean", "Winter"],
+        "summary": "Flaked white fish fillet paired with tender steamed cauliflower and hearty cooked barley for a light, snowy-white winter topper.",
+        "ingredients": [
+            ...INGREDIENT_LIBRARY.filter((i) => i.id === "white-fish-fillet"),
+            ...INGREDIENT_LIBRARY.filter((i) => i.id === "cauliflower"),
+            ...INGREDIENT_LIBRARY.filter((i) => i.id === "barley"),
+        ],
+        "sunnyLiked": true,
+        "charlieLiked": true,
+        "image": winterWhiteFishCauliflowerBarley,
+        "imageAlt": "Flaked white fish with chopped steamed cauliflower and barley in a bowl on a frosted wood table",
+        "prep": "Steam or bake a plain white fish fillet until it flakes easily, checking carefully to remove all tiny bones.\nSteam cauliflower florets until completely soft and chop into small, bite-sized pieces.\nSimmer pearl barley in plain water until tender, cool completely, and toss everything together."
     },
 ];
 

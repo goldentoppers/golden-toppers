@@ -15,8 +15,6 @@ export const IngredientSearch: React.FC = () => {
         []
     );
 
-    console.log("******alphabetizedIngredients: ", alphabetizedIngredients.map((i) => i.name));
-
     return (
         <ExploreDataDisplay
             dataSet={alphabetizedIngredients}
