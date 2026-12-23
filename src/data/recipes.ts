@@ -12,7 +12,8 @@ import oatApplesauceCottageCheese from "../assets/oat-applesauce-cottage-cheese.
 import newYearsShrimpQuinoa from "../assets/new-years-shrimp-quinoa.jpg";
 import duckBrusselsGoji from "../assets/holiday-duck-brussels-goji.jpg";
 import winterWhiteFishCauliflowerBarley from "../assets/winter-white-fish-cauliflower-barley.jpg";
-
+import blueChristmasChickenBlueberryQuinoa from "../assets/blue-christmas-chicken-blueberry-quinoa.jpg";
+import pinkChristmasTurkeyRaspberryCottageCheese from "../assets/pink-christmas-turkey-raspberry-cottage-cheese.jpg";
 
 import type { Ingredient } from "../types/nutrition";
 import { INGREDIENT_LIBRARY } from "./ingredients";
@@ -199,7 +200,7 @@ const recipeList: Recipes[] = [
         "tags": ["Gentle Digestion", "Lean", "Winter"],
         "summary": "Flaked white fish fillet paired with tender steamed cauliflower and hearty cooked barley for a light, snowy-white winter topper.",
         "ingredients": [
-            ...INGREDIENT_LIBRARY.filter((i) => i.id === "white-fish-fillet"),
+            ...INGREDIENT_LIBRARY.filter((i) => i.id === "fish-fillet"),
             ...INGREDIENT_LIBRARY.filter((i) => i.id === "cauliflower"),
             ...INGREDIENT_LIBRARY.filter((i) => i.id === "barley"),
         ],
@@ -208,6 +209,38 @@ const recipeList: Recipes[] = [
         "image": winterWhiteFishCauliflowerBarley,
         "imageAlt": "Flaked white fish with chopped steamed cauliflower and barley in a bowl on a frosted wood table",
         "prep": "Steam or bake a plain white fish fillet until it flakes easily, checking carefully to remove all tiny bones.\nSteam cauliflower florets until completely soft and chop into small, bite-sized pieces.\nSimmer pearl barley in plain water until tender, cool completely, and toss everything together."
+    },
+    {
+        "id": "22",
+        "title": "Chicken, Blueberry & Quinoa Bowl",
+        "tags": ["Festive", "Lean", "Antioxidants", "Winter"],
+        "summary": "Shredded boiled chicken breast paired with plump blueberries and fluffy cooked quinoa for a festive Blue Christmas winter topper.",
+        "ingredients": [
+            ...INGREDIENT_LIBRARY.filter((i) => i.id === "chicken-breast"),
+            ...INGREDIENT_LIBRARY.filter((i) => i.id === "blueberries"),
+            ...INGREDIENT_LIBRARY.filter((i) => i.id === "quinoa"),
+        ],
+        "sunnyLiked": true,
+        "charlieLiked": true,
+        "image": blueChristmasChickenBlueberryQuinoa,
+        "imageAlt": "Shredded chicken breast with plump blueberries and cooked quinoa in a bowl surrounded by blue Christmas ornaments and frosted greenery",
+        "prep": "Boil boneless, skinless chicken breast in plain water until thoroughly cooked, then shred into bite-sized strips.\nSimmer rinsed quinoa in plain water until fluffy and cooled.\nRinse fresh blueberries well and fold everything gently together before serving."
+    },
+    {
+        "id": "23",
+        "title": "Turkey, Raspberry & Cottage Cheese Bowl",
+        "tags": ["Festive", "Probiotics", "Antioxidants", "Winter"],
+        "summary": "Lean cooked ground turkey paired with fresh raspberries and creamy cottage cheese for a festive Pink Christmas winter topper.",
+        "ingredients": [
+            ...INGREDIENT_LIBRARY.filter((i) => i.id === "ground-turkey"),
+            ...INGREDIENT_LIBRARY.filter((i) => i.id === "raspberries"),
+            ...INGREDIENT_LIBRARY.filter((i) => i.id === "cottage-cheese"),
+        ],
+        "sunnyLiked": true,
+        "charlieLiked": true,
+        "image": pinkChristmasTurkeyRaspberryCottageCheese,
+        "imageAlt": "Cooked ground turkey with fresh raspberries and cottage cheese in a bowl surrounded by pink Christmas ornaments and frosted greenery",
+        "prep": "Brown lean ground turkey thoroughly in a pan without oil or seasonings and allow to cool.\nRinse fresh raspberries well.\nFold the cooled turkey together with plain, low-sodium cottage cheese and fresh raspberries right before serving."
     },
 ];
 
