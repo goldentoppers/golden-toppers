@@ -2,7 +2,6 @@ import React from "react";
 import { Link } from "react-router-dom";
 import kitchenHero from "../assets/hero-woman-and-dog-in-kitchen.jpg";
 import { PageHeading } from "../components/PageHeading";
-import { ContentCard } from "../components/ContentCard";
 
 const philosophySections = [
   {
@@ -57,8 +56,6 @@ const PhilosophySection: React.FC<(typeof philosophySections)[number]> = ({
 );
 
 export const About: React.FC = () => {
-  const buyMeACoffeeUrl = import.meta.env.VITE_BUY_ME_A_COFFEE_URL?.trim();
-
   return (
     <>
       <div
@@ -142,7 +139,7 @@ export const About: React.FC = () => {
         </section>
       </div>
 
-      <ContentCard align="left">
+      {/* <ContentCard align="left">
         <section id="engineering" className="scroll-mt-8">
           <PageHeading
             title="Engineering the Platform"
@@ -245,9 +242,9 @@ export const About: React.FC = () => {
             </a>
           </div>
         </div>
-      </ContentCard>
+      </ContentCard> */}
 
-      <ContentCard>
+      {/* <ContentCard>
         <PageHeading
           align="left"
           title="Support the Mission"
@@ -289,7 +286,7 @@ export const About: React.FC = () => {
             </div>
           )}
         />
-      </ContentCard>
+      </ContentCard> */}
     </>
   );
 };
